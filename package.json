@@ -1,0 +1,15 @@
+{
+  "name": "unwall-this-page",
+  "private": true,
+  "description": "Firefox extension: open the current page through unwall.app",
+  "scripts": {
+    "start": "web-ext run",
+    "lint": "web-ext lint",
+    "build": "web-ext build --overwrite-dest",
+    "sign": "web-ext sign --channel=${AMO_CHANNEL:-unlisted} --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JWT_SECRET",
+    "check-version": "node scripts/check-version.mjs"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  }
+}
