@@ -1,5 +1,8 @@
 "use strict";
 
+// Chrome exposes the same promise-based APIs as `chrome`; Firefox has `browser`.
+globalThis.browser ??= globalThis.chrome;
+
 const UNWALL_BASE = "https://unwall.app/share?url=";
 const DEFAULTS = { openInNewTab: false };
 

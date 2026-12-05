@@ -1,4 +1,5 @@
 "use strict";
+globalThis.browser ??= globalThis.chrome; // Chrome
 const box = document.getElementById("openInNewTab");
 browser.storage.sync.get({ openInNewTab: false }).then(({ openInNewTab }) => {
   box.checked = openInNewTab;

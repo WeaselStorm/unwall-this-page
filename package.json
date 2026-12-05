@@ -1,11 +1,14 @@
 {
   "name": "unwall-this-page",
   "private": true,
-  "description": "Firefox extension: open the current page through unwall.app",
+  "description": "Firefox and Chrome extension: open the current page through unwall.app",
   "scripts": {
     "start": "web-ext run",
+    "start:chrome": "npm run build:chrome && web-ext run --target=chromium --source-dir=dist/chrome",
     "lint": "web-ext lint",
-    "build": "web-ext build --overwrite-dest",
+    "build": "web-ext build --overwrite-dest && npm run build:chrome",
+    "build:firefox": "web-ext build --overwrite-dest",
+    "build:chrome": "node scripts/build-chrome.mjs",
     "sign": "web-ext sign --channel=${AMO_CHANNEL:-unlisted} --api-key=$AMO_JWT_ISSUER --api-secret=$AMO_JWT_SECRET",
     "check-version": "node scripts/check-version.mjs"
   },
